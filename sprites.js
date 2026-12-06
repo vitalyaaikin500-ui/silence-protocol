@@ -16,5 +16,5 @@ function oldSprite(ctx, x,y,angle,kind,step=0,dead=false,flash=false){
  ctx.restore();
 }
 
-const atlas={};for(const n of ['max','maria','target','guard','civil0','civil1','civil2','civil3'])for(let d=0;d<4;d++)for(let i=0;i<3;i++){const im=new Image();im.src=`assets/${n}-${d}-${i}.png`;atlas[`${n}-${d}-${i}`]=im;}
+const atlas={};for(const n of ['max','maria','target','guard','civil0','civil1','civil2','civil3'])for(let d=0;d<4;d++)for(let i=0;i<3;i++){const im=new Image();im.src=`assets/${n}-${d}-${i}.png?v=010`;atlas[`${n}-${d}-${i}`]=im;}
 export function sprite(ctx,x,y,angle,kind,step=0,dead=false,flash=false){const n=kind.startsWith('max')?'max':kind;const d=[1,0,3,2][((Math.round(angle/(Math.PI/2))%4)+4)%4];const im=atlas[`${n}-${d}-${step<0?0:step>0?2:1}`];if(!im?.complete||!im.naturalWidth){oldSprite(ctx,x,y,angle,kind,step,dead,flash);return;}ctx.save();ctx.translate(x,y);if(dead){ctx.fillStyle='#622e32';ctx.fillRect(-12,-7,24,14);ctx.rotate(Math.PI/2);}ctx.imageSmoothingEnabled=false;ctx.drawImage(im,-14,-19,28,38);if(!dead&&(kind==='max'||kind==='guard')){ctx.rotate(angle);ctx.fillStyle='#171b20';ctx.fillRect(7,2,12,5);ctx.fillRect(8,6,4,5);ctx.fillStyle='#59636b';ctx.fillRect(8,3,10,2);ctx.fillStyle='#b2b9ba';ctx.fillRect(17,3,2,2);if(flash){ctx.fillStyle='#ffcb70';ctx.fillRect(18,1,5,6);}}ctx.restore();}
